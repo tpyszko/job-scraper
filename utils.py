@@ -6,9 +6,12 @@ def save_to_csv(offers, filename):
     if not offers:
         print("Brak nowych ofert.")
         return
-    with open(filename, mode="w", newline="", encoding="utf-8") as file:
+
+    file_exists = os.path.exists(filename)
+    with open(filename, mode="a", newline="", encoding="utf-8") as file:
         writer = csv.DictWriter(file, fieldnames=offers[0].keys())
-        writer.writeheader()
+        if not file_exists:
+            writer.writeheader()
         writer.writerows(offers)
 
 def remove_duplicates(new_offers, csv_path):
